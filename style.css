@@ -1,0 +1,271 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #111;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.app-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Card besar */
+.card-wrapper {
+  display: flex;
+  background: #2b2b2b; /* abu2 gelap */
+  border-radius: 16px;
+  width: 90%;
+  max-width: 1000px;
+  min-height: 600px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+}
+
+/* Sidebar */
+.sidebar {
+  width: 250px;
+  background: #2b2b2b;
+  padding: 20px;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* biar footer nempel bawah */
+}
+
+.sidebar-footer {
+  text-align: center;
+  font-size: 12px;
+  color: #aaa;
+  margin-top: auto;
+  padding-top: 15px;
+  border-top: 1px solid #333;
+}
+
+.logo-container {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.logo-circle {
+  width: 100px;
+  height: 100px;
+  background: #fff;
+  border-radius: 50%;
+  margin: 0 auto 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.logo-img {
+  width: 60px;
+  height: 60px;
+}
+
+.logo-text {
+  font-family: "Courier New", monospace;
+  font-size: 23px;
+  color: #fff;
+}
+
+.sidebar ul {
+  list-style: none;
+}
+
+nav {
+  position: relative;
+}
+
+nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  position: relative;
+}
+
+/* Indikator aktif */
+.active-indicator {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 40px; /* sama tinggi item menu */
+  background: #555;
+  border-radius: 8px;
+  transition: top 0.3s ease; /* animasi geser */
+  z-index: 0;
+}
+
+.sidebar ul li {
+  position: relative;
+  padding: 12px;
+  margin: 6px 0;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s;
+  z-index: 1; /* biar teks di atas indikator */
+}
+
+.sidebar ul li:hover {
+  background: #444;
+}
+
+.sidebar ul li.active {
+  background: #555;
+}
+
+/* Content */
+.content {
+  flex: 1;
+  padding: 30px;
+  background: #2b2b2b;
+  color: #fff;
+  overflow-y: auto;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.content h1 {
+  margin-bottom: 20px;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 600; 
+}
+
+.content *:not(h1) {
+  font-family: "Poppins", sans-serif;
+}
+
+/* Form */
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: bold;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border-radius: 6px;
+  border: 1px solid #444;
+  background: #1f1f1f;
+  color: #fff;
+  outline: none;
+}
+
+/* Buttons */
+.buttons {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.btn {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  color: #fff;
+  transition: background 0.3s;
+}
+
+/* Tombol Encrypt */
+.encrypt {
+  background: #183B4E;
+}
+
+.encrypt:hover {
+  background: #122c3a; /* versi lebih gelap */
+}
+
+/* Tombol Decrypt */
+.decrypt {
+  background: #0D4715;
+}
+
+.decrypt:hover {
+  background: #0a3510; /* versi lebih gelap */
+}
+
+
+/* Hidden */
+.hidden {
+  display: none;
+}
+
+.result-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.copy-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.copy-container {
+  margin-top: 10px;
+  display: flex;
+  justify-content: flex-end; /* tombol berada di kiri */
+  position: relative;
+}
+
+.copy-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #b8860b; /* emas gelap */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+  transition: background-color 0.3s ease;
+}
+
+.copy-btn:hover {
+  background-color: #daa520; /* hover lebih terang */
+}
+
+.copy-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.copy-notif {
+  position: absolute;
+  left: -70px; /* di kiri tombol */
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 13px;
+  color: #28a745;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.copy-notif.show {
+  opacity: 1;
+}
+
+
+/* Animasi */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}

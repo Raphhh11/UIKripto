@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>_semcryption - Your Cryptography Tools</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <div class="card-wrapper">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+  <div class="logo-container">
+    <div class="logo-circle">
+      <img src="gambar/cyber-security.png" alt="Logo" class="logo-img">
+    </div>
+    <h2 class="logo-text">_semcryption</h2>
+  </div>
+  <nav>
+  <ul>
+    <div class="active-indicator"></div> <!-- pindah ke dalam UL -->
+    <li class="active" data-algo="caesar" onclick="showForm('caesar', this)">Caesar Cipher</li>
+<li data-algo="vigenere" onclick="showForm('vigenere', this)">Vigenère Cipher</li>
+<li data-algo="stream" onclick="showForm('stream', this)">Stream Cipher</li>
+<li data-algo="block" onclick="showForm('block', this)">Block Cipher</li>
+<li data-algo="super" onclick="showForm('super', this)">Super Encrypt</li>
+  </ul>
+</nav>
+
+  <div class="sidebar-footer">
+    <p>© 2025 Kelompok 8</p>
+  </div>
+</aside>
+
+
+      <!-- Content -->
+      <main class="content">
+        <h1 id="form-title">Caesar Cipher</h1>
+
+        <!-- Input Caesar -->
+        <div class="form caesar-form">
+          <label>Shift</label>
+          <input type="number" id="shift" value="3" min="1" max="25">
+        </div>
+
+        <!-- Input Vigenere -->
+        <div class="form vigenere-form hidden">
+          <label>Kunci Vigenère</label>
+          <input type="text" id="vigenereKey">
+        </div>
+
+        <!-- Input Stream -->
+        <div class="form stream-form hidden">
+          <label>Kunci Stream</label>
+          <input type="text" id="streamKey">
+        </div>
+
+        <!-- Input Block -->
+        <div class="form block-form hidden">
+          <label>Kunci Block</label>
+          <input type="text" id="blockKey">
+        </div>
+
+        <!-- Input Super -->
+        <div class="form super-form hidden">
+          <label>Shift Caesar</label>
+          <input type="number" id="superCaesar" value="3" min="1" max="25">
+
+          <label>Kunci Vigenère</label>
+          <input type="text" id="superVigenere">
+
+          <label>Kunci Stream</label>
+          <input type="text" id="superStream">
+
+          <label>Kunci Block</label>
+          <input type="text" id="superBlock">
+        </div>
+
+        <!-- Textarea -->
+        <label>Plaintext / Ciphertext</label>
+        <textarea id="inputText" rows="4"></textarea>
+
+        <div class="buttons">
+          <button class="btn encrypt" onclick="encryptText()">Enkripsi</button>
+          <button class="btn decrypt" onclick="decryptText()">Dekripsi</button>
+        </div>
+
+<label>Hasil</label>
+<textarea id="resultText" rows="4" readonly></textarea>
+
+<div class="copy-container">
+  <div class="copy-btn" onclick="copyResult()">
+    <img src="gambar/business_15648048.png" alt="Copy" class="copy-icon">
+    <span class="copy-notif">Copied!</span>
+  </div>
+</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
